@@ -185,4 +185,10 @@ spec:
 - Sharing the API to APIC
 - API properties/metadata
 - Approvals turned on
-- Error handling
+- Error handling, I.e.:
+  - Missing secret for the APIM credentials
+  - Cannot connect to APIM (Wrong base url, non-existent provider org/catalog, invalid credentials, credentials not authorized for actions)
+  - Draft API or Product already exists
+  - IntegrationRuntime doesn't exist
+  - Cannot connect to IntegrationRuntime's admin REST API
+  - Named REST API doesn't exist in the IntegrationRuntime
