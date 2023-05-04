@@ -98,7 +98,7 @@ spec:
         approval: false
   apis:
     integrationRuntimes:
-      - name: demo
+    - name: demo
   share:
     apim:
       credentialsSecret: apim-credentials
@@ -130,9 +130,9 @@ spec:
         approval: false
   apis:
     integrationRuntimes:
-      - name: demo
-        restApis:
-        - name: test-1
+    - name: demo
+      restApis:
+      - name: test-1
   share:
     apim:
       credentialsSecret: apim-credentials
@@ -166,10 +166,10 @@ spec:
     apis:
     - name: bookshop
     integrationRuntimes:
-      - name: demo
-        restApis:
-        - name: test-1
-        - name: test-2
+    - name: demo
+      restApis:
+      - name: test-1
+      - name: test-2
   share:
     apim:
       credentialsSecret: apim-credentials
