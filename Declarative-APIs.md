@@ -17,12 +17,21 @@ metadata:
   name: bookshop
 spec:
   state: Staged
+  migrateSubscriptions: true
   definition:
     product: 1.0.0
     info:
       title: Bookshop
       name: bookshop
       version: '1.0'
+    plans:
+      default-plan:
+        rate-limits:
+          default:
+            value: 100/1hour
+        title: Default Plan
+        description: Default Plan
+        approval: false
   apis:
     apis:
     - name: bookshop
@@ -36,7 +45,19 @@ spec:
 ```sh
 oc patch product bookshop --type=merge --patch '{"spec": {"state":"Published"}}'
 ```
-
+## Create a subscription
+```sh
+/Users/danielpink/Documents/git/IBM/cp4i-deployment-samples/products/bash/apic-subscribe.sh -n dan -p bookshop
+```
+## Update the version
+```sh
+oc patch product bookshop --type=merge --patch '{"spec": {"definition":{"info":{"version":"1.1"}}}}'
+```
+## Disable subscription migration and update version
+```sh
+oc patch product bookshop --type=merge --patch '{"spec": {"migrateSubscriptions":false}}'
+oc patch product bookshop --type=merge --patch '{"spec": {"definition":{"info":{"version":"1.2"}}}}'
+```
 ## Retire
 ```sh
 oc patch product bookshop --type=merge --patch '{"spec": {"state":"Retired"}}'
