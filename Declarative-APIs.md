@@ -184,4 +184,5 @@ spec:
 - Changing catalog/providerOrg
 - Sharing the API to APIC
 - API properties/metadata
+- Approvals turned on
 - Error handling
