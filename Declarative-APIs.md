@@ -206,6 +206,8 @@ spec:
 - Sharing the API to APIC
 - API properties/metadata
 - Approvals turned on
+- Support for spaces
+- Support for production mode
 - Error handling, I.e.:
   - Missing secret for the APIM credentials
   - Cannot connect to APIM (Wrong base url, non-existent provider org/catalog, invalid credentials, credentials not authorized for actions)
